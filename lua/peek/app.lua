@@ -26,7 +26,7 @@ local function message(chunks)
 end
 
 function module.setup()
-  local sep = vim.loop.os_uname().sysname:match('Windows') and '\\' or '/'
+  local sep = vim.uv.os_uname().sysname:match('Windows') and '\\' or '/'
   local args = {
     '--logfile=' .. string.format('%s%speek.log', vim.fn.stdpath('log'), sep),
     '--theme=' .. config.get('theme'),
@@ -60,7 +60,7 @@ function module.init(on_exit)
         if content:match("assertion 'main_loops != NULL' failed") then
           return
         end
-        vim.api.nvim_notify('Peek error: ' .. content, vim.log.levels.ERROR, {})
+        vim.notify('Peek error: ' .. content, vim.log.levels.ERROR)
       end
     end,
     on_exit = function()
